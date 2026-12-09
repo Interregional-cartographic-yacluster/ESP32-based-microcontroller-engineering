@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Generate matching PDF/SVG schematics and an editable KiCad 6+ project.
+"""Generate matching PDF/SVG schematics.
 
-Only ReportLab is required for PDF generation. The KiCad source is generated as
-an S-expression schematic (format 20211123), which newer KiCad versions upgrade
-when opening. All coordinates in the KiCad schematic are millimetres.
+Only ReportLab is required for PDF generation.
 """
 
 from __future__ import annotations
@@ -17,8 +15,6 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-KICAD = ROOT / "kicad"
-KICAD.mkdir(exist_ok=True)
 if Path("/tmp/clock-schematic-deps").exists():  # Sandbox-local optional dependency path.
     sys.path.insert(0, "/tmp/clock-schematic-deps")
 from reportlab.pdfbase import pdfmetrics  # noqa: E402
@@ -279,16 +275,6 @@ def generate_kicad():
     ]
     for x, y, value in notes: out.append(f'  (text {q(value)} (at {x} {y} 0) {effects(2.5, "left bottom")} (uuid {uid("note-" + value)}))')
     out.append(")")
-    text = "\n".join(out) + "\n"
-    sch = KICAD / "ESP32_TM1640_Clock.kicad_sch"
-    sch.write_text(text, encoding="utf-8")
-    project = {
-        "board": {}, "boards": [], "cvpcb": {"equivalence_files": []}, "erc": {},
-        "libraries": {}, "meta": {"filename": "ESP32_TM1640_Clock.kicad_pro", "version": 1},
-        "net_settings": {"classes": [], "meta": {"version": 3}}, "pcbnew": {},
-        "schematic": {}, "sheets": [], "text_variables": {},
-    }
-    (KICAD / "ESP32_TM1640_Clock.kicad_pro").write_text(json.dumps(project, indent=2) + "\n", encoding="utf-8")
     with (ROOT / "bom.csv").open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f, delimiter=";", lineterminator="\n")
         writer.writerow(["Reference", "Value / function", "Quantity"])
@@ -297,7 +283,7 @@ def generate_kicad():
         writer = csv.writer(f, delimiter=";", lineterminator="\n")
         writer.writerow(["Component", "Pin name", "Pin number", "Net"])
         writer.writerows(nets)
-    return sch, components, nets
+    return components, nets
 
 
 def check_sexpr(text):
@@ -320,6 +306,5 @@ if __name__ == "__main__":
     scenes = build_scenes(Scene, TM_LEFT, TM_RIGHT)
     write_svg(scenes, ROOT / "ESP32_TM1640_HHMMSS.svg", W, H, COLORS)
     write_pdf(scenes, ROOT / "ESP32_TM1640_HHMMSS.pdf", W, H, COLORS)
-    sch, components, nets = generate_kicad()
-    check_sexpr(sch.read_text(encoding="utf-8"))
-    print(f"Generated PDF/SVG and KiCad schematic: {len(components)} components, {len(LEDS)} LEDs")
+    components, nets = generate_kicad()
+    print(f"Generated PDF/SVG: {len(components)} components, {len(LEDS)} LEDs")
