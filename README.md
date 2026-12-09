@@ -27,7 +27,7 @@
 | TM1638 LED&KEY | 1 | |
 | WT9932P4-TINY-1V2 (ESP32-P4) | 1 | |
 | ESP32P4-M3 | 1 | |
-| ESP32-WROOM-32D | 2 | используется в проекте [«КосмоКРЯК: горизонтальные часы на ESP32»](projects/clock/) |
+| ESP32-WROOM-32D | 2 | 1 из 2 используется в проекте [«КосмоКРЯК: горизонтальные часы на ESP32»](projects/clock/) |
 | ESP32 ESP32S 30P Expansion board | 1 | |
 | ESP32-P4-WIFI6 (ESP32-P4 + ESP32-C6-MINI-1) | 1 | |
 | ESP32-S3-N16R8 | 2 | |
