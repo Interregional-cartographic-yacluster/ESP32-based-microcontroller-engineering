@@ -75,7 +75,7 @@ ESP32-based-microcontroller-engineering/
 
 - [Документация ESP32-WROOM-32D](https://documentation.espressif.com/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf)
 - [Официальный сайт МХ «КРЯК»](https://www.yacluster-kryak.ru)
-- [Сообщество ВКонтакте](https://vk.ru/yacluster_kryak)
+- [Сообщество **МХ «КРЯК»** ВКонтакте](https://vk.ru/yacluster_kryak)
 - [Канал МХ «КРЯК» в Макс](https://max.ru/channel_yacluster_kryak)
 
 > Проекты создаются для некоммерческих образовательных целей. При использовании и распространении соблюдайте лицензии репозитория и сторонних компонентов.

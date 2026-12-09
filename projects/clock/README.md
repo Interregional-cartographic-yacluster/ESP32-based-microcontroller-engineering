@@ -269,7 +269,7 @@ idf.py -p COM3 flash
 - [Документация ESP32-WROOM-32D](https://documentation.espressif.com/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf)
 - [Документация ST7789P3](https://www.lcdwiki.com/res/E32R32P/ST7789P3_SPEC_V1.0.pdf)
 - [Официальный сайт МХ «КРЯК»](https://www.yacluster-kryak.ru)
-- [Сообщество ВКонтакте](https://vk.ru/yacluster_kryak)
+- [Сообщество **МХ «КРЯК»** ВКонтакте](https://vk.ru/yacluster_kryak)
 - [Канал МХ «КРЯК» в Макс](https://max.ru/channel_yacluster_kryak)
 
 > Устройство создано для некоммерческих образовательных целей. При использовании и распространении соблюдайте лицензии проекта и сторонних компонентов.
